@@ -24,7 +24,8 @@ jobs:
   quality:
     # 드래프트 PR 은 건너뛰고 ready_for_review 에서 돈다(C12).
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    runs-on: [self-hosted, ci-light]
+    # Public repo: never use company self-hosted runners, so outside code cannot run on them.
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
